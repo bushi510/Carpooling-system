@@ -6,6 +6,13 @@
 	objectVersion = 77;
 	objects = {
 
+/* Begin PBXBuildFile section */
+		F323F01E2EE40D970084F0C5 /* FirebaseAuth in Frameworks */ = {isa = PBXBuildFile; productRef = F323F01D2EE40D970084F0C5 /* FirebaseAuth */; };
+		F323F0202EE40D970084F0C5 /* FirebaseDatabase in Frameworks */ = {isa = PBXBuildFile; productRef = F323F01F2EE40D970084F0C5 /* FirebaseDatabase */; };
+		F323F0222EE40D970084F0C5 /* FirebaseFirestore in Frameworks */ = {isa = PBXBuildFile; productRef = F323F0212EE40D970084F0C5 /* FirebaseFirestore */; };
+		F323F0242EE40D970084F0C5 /* FirebaseStorage in Frameworks */ = {isa = PBXBuildFile; productRef = F323F0232EE40D970084F0C5 /* FirebaseStorage */; };
+/* End PBXBuildFile section */
+
 /* Begin PBXContainerItemProxy section */
 		F3C2BF302EA9D8B50010E5B6 /* PBXContainerItemProxy */ = {
 			isa = PBXContainerItemProxy;
@@ -29,9 +36,30 @@
 		F3C2BF392EA9D8B50010E5B6 /* CarpoolingSystemUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = CarpoolingSystemUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
 
+/* Begin PBXFileSystemSynchronizedBuildFileExceptionSet section */
+		F3F7E77C2EE54D52009D6A32 /* Exceptions for "CarpoolingSystem" folder in "CarpoolingSystemTests" target */ = {
+			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
+			membershipExceptions = (
+				RegistrationValidationTests.swift,
+			);
+			target = F3C2BF2E2EA9D8B50010E5B6 /* CarpoolingSystemTests */;
+		};
+		F3F7E77D2EE54D7B009D6A32 /* Exceptions for "CarpoolingSystem" folder in "CarpoolingSystem" target */ = {
+			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
+			membershipExceptions = (
+				RegistrationValidationTests.swift,
+			);
+			target = F3C2BF1C2EA9D8B40010E5B6 /* CarpoolingSystem */;
+		};
+/* End PBXFileSystemSynchronizedBuildFileExceptionSet section */
+
 /* Begin PBXFileSystemSynchronizedRootGroup section */
 		F3C2BF1F2EA9D8B40010E5B6 /* CarpoolingSystem */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
+			exceptions = (
+				F3F7E77D2EE54D7B009D6A32 /* Exceptions for "CarpoolingSystem" folder in "CarpoolingSystem" target */,
+				F3F7E77C2EE54D52009D6A32 /* Exceptions for "CarpoolingSystem" folder in "CarpoolingSystemTests" target */,
+			);
 			path = CarpoolingSystem;
 			sourceTree = "<group>";
 		};
@@ -52,6 +80,10 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				F323F0202EE40D970084F0C5 /* FirebaseDatabase in Frameworks */,
+				F323F0242EE40D970084F0C5 /* FirebaseStorage in Frameworks */,
+				F323F01E2EE40D970084F0C5 /* FirebaseAuth in Frameworks */,
+				F323F0222EE40D970084F0C5 /* FirebaseFirestore in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -112,6 +144,10 @@
 			);
 			name = CarpoolingSystem;
 			packageProductDependencies = (
+				F323F01D2EE40D970084F0C5 /* FirebaseAuth */,
+				F323F01F2EE40D970084F0C5 /* FirebaseDatabase */,
+				F323F0212EE40D970084F0C5 /* FirebaseFirestore */,
+				F323F0232EE40D970084F0C5 /* FirebaseStorage */,
 			);
 			productName = CarpoolingSystem;
 			productReference = F3C2BF1D2EA9D8B40010E5B6 /* CarpoolingSystem.app */;
@@ -195,6 +231,10 @@
 			);
 			mainGroup = F3C2BF142EA9D8B40010E5B6;
 			minimizedProjectReferenceProxies = 1;
+			packageReferences = (
+				F362E7022EAE1783009CDB35 /* XCRemoteSwiftPackageReference "generative-ai-swift" */,
+				F323F01C2EE40D970084F0C5 /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */,
+			);
 			preferredProjectObjectVersion = 77;
 			productRefGroup = F3C2BF1E2EA9D8B40010E5B6 /* Products */;
 			projectDirPath = "";
@@ -558,6 +598,48 @@
 			defaultConfigurationName = Release;
 		};
 /* End XCConfigurationList section */
+
+/* Begin XCRemoteSwiftPackageReference section */
+		F323F01C2EE40D970084F0C5 /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/firebase/firebase-ios-sdk.git";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 12.6.0;
+			};
+		};
+		F362E7022EAE1783009CDB35 /* XCRemoteSwiftPackageReference "generative-ai-swift" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/google/generative-ai-swift";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 0.5.6;
+			};
+		};
+/* End XCRemoteSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		F323F01D2EE40D970084F0C5 /* FirebaseAuth */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = F323F01C2EE40D970084F0C5 /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */;
+			productName = FirebaseAuth;
+		};
+		F323F01F2EE40D970084F0C5 /* FirebaseDatabase */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = F323F01C2EE40D970084F0C5 /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */;
+			productName = FirebaseDatabase;
+		};
+		F323F0212EE40D970084F0C5 /* FirebaseFirestore */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = F323F01C2EE40D970084F0C5 /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */;
+			productName = FirebaseFirestore;
+		};
+		F323F0232EE40D970084F0C5 /* FirebaseStorage */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = F323F01C2EE40D970084F0C5 /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */;
+			productName = FirebaseStorage;
+		};
+/* End XCSwiftPackageProductDependency section */
 	};
 	rootObject = F3C2BF152EA9D8B40010E5B6 /* Project object */;
 }

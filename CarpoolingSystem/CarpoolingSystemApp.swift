@@ -1,32 +1,32 @@
-//
-//  CarpoolingSystemApp.swift
-//  CarpoolingSystem
-//
-//  Created by 王宗岩 on 2025/10/23.
-//
-
 import SwiftUI
-import SwiftData
+import FirebaseCore
+
+class AppDelegate: NSObject, UIApplicationDelegate {
+  func application(_ application: UIApplication,
+                   didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey : Any]? = nil) -> Bool {
+    FirebaseApp.configure()
+    return true
+  }
+}
 
 @main
 struct CarpoolingSystemApp: App {
-    var sharedModelContainer: ModelContainer = {
-        let schema = Schema([
-            Item.self,
-        ])
-        let modelConfiguration = ModelConfiguration(schema: schema, isStoredInMemoryOnly: false)
-
-        do {
-            return try ModelContainer(for: schema, configurations: [modelConfiguration])
-        } catch {
-            fatalError("Could not create ModelContainer: \(error)")
-        }
-    }()
-
+    // 注册 AppDelegate 以初始化 Firebase
+    @UIApplicationDelegateAdaptor(AppDelegate.self) var delegate
+    
+    // 初始化我们的服务对象
+    @StateObject var authManager = AuthManager.shared
+    @StateObject var rideService = RideService()  // 保留旧的服务（用于旧页面）
+    @StateObject var dataStore = RideDataStore()  // 新的数据存储（用于新的高级功能）
+    
     var body: some Scene {
         WindowGroup {
             ContentView()
+                .environmentObject(authManager)
+                .environmentObject(rideService)
+                .environmentObject(dataStore)  // 添加新的数据存储
+                // 设置界面的浅色模式，避免深色模式下颜色问题
+                .preferredColorScheme(.light)
         }
-        .modelContainer(sharedModelContainer)
     }
 }
